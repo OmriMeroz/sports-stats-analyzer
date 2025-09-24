@@ -1,0 +1,18 @@
+🐳 Docker Commands You'll Use:
+# Start services
+docker-compose up
+
+# Start in background
+docker-compose up -d
+
+# Stop services
+docker-compose down
+
+# Rebuild and start
+docker-compose up --build
+
+# View logs
+docker-compose logs backend
+
+# View running containers
+docker ps

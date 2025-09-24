@@ -1,0 +1,50 @@
+Here’s the final, concise plan (backend-first, learning-mode, minimal frontend):
+HTTPS (production-ready, free)
+Add reverse proxy (Traefik/Nginx) with Let’s Encrypt.
+Keep Node on port 3000; proxy terminates TLS on 443.
+Express tweaks: trust proxy; optional HTTPS redirect in production.
+Outcome: secure, modern deployment; ready for auth cookies.
+JWT authentication (secure, professional)
+Models: users (email unique, password_hash, role), user_tokens (refresh token rotation/revocation).
+Endpoints:
+POST /api/auth/register (bcrypt hash)
+POST /api/auth/login (issue short-lived access token, long-lived refresh)
+POST /api/auth/refresh (rotate refresh token, new access)
+POST /api/auth/logout (invalidate refresh)
+GET /api/me (protected)
+Middleware: authenticate (access token), authorize (role-based).
+Storage: access token in memory; refresh token as httpOnly+Secure cookie (behind HTTPS).
+Validation: Joi schemas on every POST/PUT (consistent 400 errors).
+Backend API polish
+Consistent error format: { success, message, code }.
+Add basic logging with correlation id per request.
+Keep existing analytics endpoints; ensure they all use new relations (Team IDs).
+CSV validation: strict headers, numeric coercion, clear row-level errors.
+Optional (defer): DB indexes and duplication guards.
+AI integration (toggle, minimal cost)
+Feature flag: AI_ENABLED = has API key (OpenAI or Groq).
+Endpoints:
+POST /api/ai/game-summary (by gameId)
+POST /api/ai/team-comparison (team1, team2)
+Fallback: rule-based summaries when AI is disabled or rate-limited.
+Caching optional (store AI outputs per game/team to reduce cost).
+Minimal frontend (keep current level, no framework)
+Static test console (served by Express) calling all API functions.
+Sections: Teams/Players/Games CRUD + Uploads + Analytics + AI.
+Later (optional): convert to React/Vite once backend is complete.
+DevOps and documentation
+.env.example with all required env vars (DB, JWT secrets, AI key, NODE_ENV).
+README with:
+Local run: docker-compose up --build
+API quickstart: curl/Postman examples
+HTTPS guide (Traefik/Nginx)
+Auth flow diagram (register → login → refresh → logout)
+Health endpoint already exists; keep it for monitoring.
+Estimated effort (rough)
+HTTPS via reverse proxy: 2–4 hours (with domain & DNS ready)
+JWT auth (models, endpoints, middleware, cookie flow): 6–10 hours
+Backend polish (validation, errors, logging): 3–5 hours
+AI endpoints (with fallback): 2–4 hours
+Minimal frontend wiring (current static test console): 2–3 hours
+Docs (.env.example, README): 1–2 hours
+Result: a production-style backend (secure HTTPS, robust JWT auth, clean API, analytics, optional AI) with a simple UI to demonstrate all capabilities—precisely the kind of project that gives you an edge in backend roles.

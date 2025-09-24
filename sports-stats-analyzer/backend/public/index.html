@@ -1,0 +1,134 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Sports Stats Analyzer - Test</title>
+  <style>
+    body { font-family: sans-serif; max-width: 900px; margin: 24px auto; }
+    section { border: 1px solid #ddd; padding: 16px; margin: 16px 0; border-radius: 8px; }
+    input, button, select, textarea { margin: 6px 0; padding: 6px; }
+    pre { background: #f7f7f7; padding: 8px; overflow: auto; }
+  </style>
+</head>
+<body>
+  <h1>Sports Stats Analyzer - Test Console</h1>
+
+  <section>
+    <h2>Teams</h2>
+    <button id="btnGetTeams">GET /api/teams</button>
+    <div><strong>Create Team</strong></div>
+    <input id="teamName" placeholder="Team name" />
+    <input id="teamLeague" placeholder="League" />
+    <button id="btnPostTeam">POST /api/teams</button>
+    <pre id="teamsOut"></pre>
+  </section>
+
+  <section>
+    <h2>Players</h2>
+    <button id="btnGetPlayers">GET /api/players</button>
+    <div><strong>Create Player (team by name)</strong></div>
+    <input id="playerName" placeholder="Name" />
+    <input id="playerTeam" placeholder="Team (name)" />
+    <input id="playerPos" placeholder="Position" />
+    <input id="playerGoals" placeholder="Goals" type="number" />
+    <button id="btnPostPlayer">POST /api/players</button>
+    <pre id="playersOut"></pre>
+  </section>
+
+  <section>
+    <h2>Games</h2>
+    <button id="btnGetGames">GET /api/games</button>
+    <div><strong>Filter by team</strong></div>
+    <input id="gamesTeam" placeholder="Team (name)" />
+    <button id="btnGetGamesByTeam">GET /api/games?team=...</button>
+    <div><strong>Create Single Game</strong></div>
+    <input id="gDate" placeholder="YYYY-MM-DD" />
+    <input id="gHome" placeholder="Home team (name)" />
+    <input id="gAway" placeholder="Away team (name)" />
+    <input id="gHS" placeholder="Home score" type="number" />
+    <input id="gAS" placeholder="Away score" type="number" />
+    <input id="gPH" placeholder="Possession home" type="number" />
+    <input id="gPA" placeholder="Possession away" type="number" />
+    <input id="gSH" placeholder="Shots home" type="number" />
+    <input id="gSA" placeholder="Shots away" type="number" />
+    <button id="btnPostGame">POST /api/games</button>
+    <pre id="gamesOut"></pre>
+  </section>
+
+  <section>
+    <h2>Analytics: Team Overview</h2>
+    <input id="ovTeam" placeholder="Team (name)" />
+    <button id="btnOvTeam">GET /api/analytics/team-overview</button>
+    <pre id="ovOut"></pre>
+  </section>
+
+  <section>
+    <h2>Analytics: Head-to-Head</h2>
+    <input id="hhTeam1" placeholder="Team 1" />
+    <input id="hhTeam2" placeholder="Team 2" />
+    <button id="btnHeadToHead">GET /api/analytics/head-to-head</button>
+    <pre id="hhOut"></pre>
+  </section>
+
+  <section>
+    <h2>Analytics: Team Comparison (Overall Form)</h2>
+    <input id="cmpTeam1" placeholder="Team 1" />
+    <input id="cmpTeam2" placeholder="Team 2" />
+    <button id="btnTeamComparison">GET /api/analytics/team-comparison (non-AI)</button>
+    <pre id="cmpOut"></pre>
+  </section>
+
+  <section>
+    <h2>Analytics: Top Performers</h2>
+    <label>Type:</label>
+    <select id="tpType">
+      <option value="teams">teams</option>
+      <option value="players">players</option>
+    </select>
+    <label>Metric (teams):</label>
+    <select id="tpMetric">
+      <option value="goals">goals</option>
+      <option value="shots">shots</option>
+      <option value="possession">possession</option>
+    </select>
+    <label>Limit:</label>
+    <input id="tpLimit" type="number" value="5" />
+    <button id="btnTopPerf">GET /api/analytics/top-performers</button>
+    <pre id="tpOut"></pre>
+  </section>
+
+  <section>
+    <h2>AI</h2>
+    <div><strong>Game summary</strong></div>
+    <input id="aiGameId" placeholder="gameId" type="number" />
+    <button id="btnAiGame">POST /api/ai/game-summary</button>
+    <div><strong>Team comparison</strong></div>
+    <input id="aiTeam1" placeholder="Team 1" />
+    <input id="aiTeam2" placeholder="Team 2" />
+    <button id="btnAiCompare">POST /api/ai/team-comparison</button>
+    <pre id="aiOut"></pre>
+  </section>
+
+  <section>
+    <h2>CSV Uploads</h2>
+    <div>
+      <label>Teams CSV:</label>
+      <input type="file" id="csvTeams" accept=".csv" />
+      <button id="btnUploadTeams">POST /api/teams/upload</button>
+    </div>
+    <div>
+      <label>Players CSV:</label>
+      <input type="file" id="csvPlayers" accept=".csv" />
+      <button id="btnUploadPlayers">POST /api/players/upload</button>
+    </div>
+    <div>
+      <label>Games CSV:</label>
+      <input type="file" id="csvGames" accept=".csv" />
+      <button id="btnUploadGames">POST /api/games/upload</button>
+    </div>
+    <pre id="csvOut"></pre>
+  </section>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
